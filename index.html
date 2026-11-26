@@ -28,13 +28,14 @@
 @media(max-width:560px){.wrap{width:calc(100% - 32px)}.nav{height:68px}.logo{width:140px;height:50px}.nav>.btn{padding:10px 12px;font-size:11px}.hero{padding:60px 0}.hero p{font-size:15px}.section{padding:63px 0}.pain-grid,.service-grid,.pricing-grid,.work-grid,.process-grid{grid-template-columns:1fr}.checks{grid-template-columns:1fr}.solution-img{min-height:260px}.price-card>p{min-height:0}.closing{padding:60px 0}.wa{right:12px;bottom:12px}}
 
 .website-models{background:#0a1b2a}
-.website-models .pdf-viewer{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
-.website-models iframe{display:block;width:100%;height:620px;border:0;background:#fff}
-.website-model-links{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
-.website-model-links a{display:block;padding:14px 10px;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--white);font-size:12px;font-weight:700}
-.website-model-links a:hover{border-color:var(--sky);color:var(--sky)}
-.website-model-note{font-size:12px;color:var(--muted);text-align:center;margin:16px 0 0}
-@media(max-width:700px){.website-models iframe{height:460px}.website-model-links{grid-template-columns:1fr 1fr}}
+.website-model-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.website-model-card{overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.website-model-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#fff}
+.website-model-card .model-info{padding:17px 18px}
+.website-model-card h3{font-size:17px;margin:0 0 5px}
+.website-model-card p{font-size:12px;color:var(--muted);margin:0}
+.website-model-note{font-size:12px;color:var(--muted);text-align:center;margin:20px 0 0}
+@media(max-width:700px){.website-model-grid{grid-template-columns:1fr}.website-model-card img{aspect-ratio:16/9}}
 
 </style></head>
 <body>
@@ -95,18 +96,29 @@
    <h2>Conheça os modelos dos nossos planos de website.</h2>
    <p>Explore as cinco propostas visuais e identifique a solução mais adequada à apresentação da sua marca, actividade ou negócio.</p>
   </div>
-  <div class="pdf-viewer">
-   <iframe name="websitePdfPreview" title="Pré-visualização dos cinco modelos de websites" src="Fely%20e%20Amigos%20Website%20Packages_20261126_170718_0000.pdf#page=1&view=FitH&toolbar=0" loading="lazy"></iframe>
+  <div class="website-model-grid">
+   <article class="website-model-card">
+    <img src="assets/website-models/modelo-basico.webp" alt="Pré-visualização do modelo de website do Plano Básico" loading="lazy">
+    <div class="model-info"><h3>01 · Plano Básico</h3><p>Uma presença digital simples, clara e funcional para começar.</p></div>
+   </article>
+   <article class="website-model-card">
+    <img src="assets/website-models/modelo-start.webp" alt="Pré-visualização do modelo de website do Plano Start" loading="lazy">
+    <div class="model-info"><h3>02 · Plano Start</h3><p>Uma landing page para apresentar a sua marca e os seus serviços.</p></div>
+   </article>
+   <article class="website-model-card">
+    <img src="assets/website-models/modelo-pro.webp" alt="Pré-visualização do modelo de website do Plano Pro" loading="lazy">
+    <div class="model-info"><h3>03 · Plano Pro</h3><p>Uma apresentação mais completa e organizada para o seu negócio.</p></div>
+   </article>
+   <article class="website-model-card">
+    <img src="assets/website-models/modelo-profissional.webp" alt="Pré-visualização do modelo de website do Plano Profissional" loading="lazy">
+    <div class="model-info"><h3>04 · Plano Profissional</h3><p>Uma solução multi-página com espaço para catálogo e funcionalidades.</p></div>
+   </article>
+   <article class="website-model-card">
+    <img src="assets/website-models/modelo-profissional-avancado.webp" alt="Pré-visualização do modelo de website do Plano Profissional Avançado" loading="lazy">
+    <div class="model-info"><h3>05 · Profissional Avançado</h3><p>Uma experiência digital robusta, personalizada e preparada para evoluir.</p></div>
+   </article>
   </div>
-  <div class="website-model-links">
-   <a href="Fely%20e%20Amigos%20Website%20Packages_20261126_170718_0000.pdf#page=1" target="websitePdfPreview">01 · Básico</a>
-   <a href="Fely%20e%20Amigos%20Website%20Packages_20261126_170718_0000.pdf#page=2" target="websitePdfPreview">02 · Start</a>
-   <a href="Fely%20e%20Amigos%20Website%20Packages_20261126_170718_0000.pdf#page=3" target="websitePdfPreview">03 · Pro</a>
-   <a href="Fely%20e%20Amigos%20Website%20Packages_20261126_170718_0000.pdf#page=4" target="websitePdfPreview">04 · Profissional</a>
-   <a href="Fely%20e%20Amigos%20Website%20Packages_20261126_170718_0000.pdf#page=5" target="websitePdfPreview">05 · Profissional Avançado</a>
-  </div>
-  <p class="website-model-note">O documento pode também ser aberto ou descarregado integralmente. <a href="Fely%20e%20Amigos%20Website%20Packages_20261126_170718_0000.pdf" target="_blank" rel="noopener" style="color:var(--sky);font-weight:700">Abrir PDF completo ↗</a></p>
- </div>
+  <p class="website-model-note">Os modelos são referências visuais. A estrutura e as funcionalidades finais são definidas de acordo com o plano contratado. <a href="Fely%20e%20Amigos%20Website%20Packages_20261126_170718_0000.pdf" target="_blank" rel="noopener" style="color:var(--sky);font-weight:700">Abrir PDF completo ↗</a></p>
 </section>
 
 <section class="section pricing" id="planos"><div class="wrap"><div class="section-head"><div class="eyebrow">Escolha o próximo passo</div><h2>Invista numa presença digital que valoriza aquilo que faz.</h2><p>Temos opções de entrada acessível e soluções mais completas. O investimento é definido pelo que realmente precisa, sem pagar por funcionalidades desnecessárias.</p></div>
