@@ -1,0 +1,61 @@
+name: Convert service catalog PDF to optimized previews
+
+on:
+  push:
+    paths:
+      - ".github/workflows/convert-service-catalog.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install PDF renderer and image support
+        run: pip install pymupdf pillow
+
+      - name: Render all service catalog pages
+        run: |
+          python - <<'PY'
+          import fitz
+          from pathlib import Path
+
+          pdf_path = Path("Catálogo de Serviços_20261126_170021_0000.pdf")
+          if not pdf_path.exists():
+              raise SystemExit(f"PDF não encontrado: {pdf_path}")
+
+          output = Path("assets/service-catalog")
+          output.mkdir(parents=True, exist_ok=True)
+
+          doc = fitz.open(pdf_path)
+          print(f"TOTAL_PAGES={len(doc)}")
+          for index, page in enumerate(doc):
+              text = " ".join(page.get_text().split())
+              print(f"PAGE_{index + 1}_TEXT={text[:1200]}")
+              pix = page.get_pixmap(matrix=fitz.Matrix(1.7, 1.7), alpha=False)
+              image = pix.pil_image()
+              target = output / f"servico-{index + 1:02d}.webp"
+              image.save(target, "WEBP", quality=84, method=6)
+              print(f"Gerado: {target} ({target.stat().st_size} bytes)")
+          PY
+
+      - name: Commit optimized previews
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/service-catalog
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteração nas pré-visualizações."
+            exit 0
+          fi
+          git commit -m "Adicionar pré-visualizações WebP do catálogo de serviços"
+          git push
