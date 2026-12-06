@@ -101,6 +101,30 @@ html{scroll-padding-top:85px}
 @media(max-width:850px){.astro-scene{height:410px;width:min(100%,520px)}}
 @media(max-width:560px){.astro-scene{height:350px}.planet{width:210px;height:210px;right:12px}.astronaut{transform:translateX(-50%) scale(.82);transform-origin:bottom center;bottom:58px}.distant-city{bottom:80px}.scene-label{font-size:10px}.scene-label strong{font-size:13px}}
 
+
+/* HERO COM IMAGEM FUTURISTA */
+.hero{
+  min-height:650px;
+  display:flex;
+  align-items:center;
+  background:
+    linear-gradient(90deg,rgba(2,8,5,.97) 0%,rgba(2,8,5,.88) 38%,rgba(2,8,5,.48) 72%,rgba(2,8,5,.28) 100%),
+    linear-gradient(0deg,rgba(2,8,5,.38),rgba(2,8,5,.12)),
+    url('fely-astronauta-hero.jpg') center 48%/cover no-repeat;
+}
+.hero-grid{grid-template-columns:1fr;max-width:1160px}
+.hero-grid>div:first-child{max-width:690px}
+.hero-grid .showcase{display:none}
+.hero p{color:#e0ebe2}
+@media(max-width:850px){
+ .hero{min-height:620px;background-position:58% center}
+ .hero-grid{display:block}
+ .hero-grid>div:first-child{max-width:100%}
+}
+@media(max-width:560px){
+ .hero{min-height:620px;padding:58px 0;background-position:61% center;background-image:linear-gradient(90deg,rgba(2,8,5,.94),rgba(2,8,5,.78) 58%,rgba(2,8,5,.55)),linear-gradient(0deg,rgba(2,8,5,.45),rgba(2,8,5,.15)),url('fely-astronauta-hero.jpg')}
+ h1{font-size:clamp(36px,10vw,48px)}
+}
 </style></head>
 <body>
 <header class="top"><div class="wrap nav">
