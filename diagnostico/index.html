@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071523">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Descubra a solução digital indicada para o seu negócio com o diagnóstico gratuito da Feli e Amigos.">
-<title>Diagnóstico Digital | Feli e Amigos</title>
+<meta name="description" content="Descubra a solução digital indicada para o seu negócio com o diagnóstico gratuito da Fely e Amigos.">
+<title>Diagnóstico Digital | Fely e Amigos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -113,7 +113,7 @@
 </div>
 </section>
 </main>
-<footer class="footer">Feli e Amigos | Soluções Digitais · A sua ideia merece uma presença digital profissional.<br>WhatsApp: +244 948 138 785</footer>
+<footer class="footer">Fely e Amigos | Soluções Digitais · A sua ideia merece uma presença digital profissional.<br>WhatsApp: +244 948 138 785</footer>
 <script>
 (function(){
 const WA='244948138785';
@@ -191,7 +191,7 @@ back.addEventListener('click',()=>{if(step>0){step--;update()}});
 market.addEventListener('change',()=>{if(document.getElementById('result').classList.contains('active'))renderPackages()});
 function makeMessage(){
  const rec=recommendation();const p=packages.find(x=>x.id===recommended)||packages[2];
- const lines=['Olá, Feli e Amigos | Soluções Digitais.','Concluí o diagnóstico digital e gostaria de receber uma proposta.','', 'MERCADO: '+({ao:'Angola (Kz)',pt:'Portugal (EUR)',br:'Brasil (USD)',intl:'Internacional (USD)'}[market.value]),'NEGÓCIO: '+(answers.businessName||'Não indicado'),'NOME: '+(answers.personName||'Não indicado'),'ÁREA: '+(answers.business||''),'PRESENÇA ACTUAL: '+(answers.presence||''),'OBJECTIVO: '+(answers.goal||''),'SOLUÇÃO: '+(answers.solution||''),'FUNCIONALIDADE: '+(answers.function||''),'MERCADO DE CLIENTES: '+(answers.reach||''),'PRAZO: '+(answers.timing||''),'PACOTE SELECCIONADO: '+p.name+' — '+price(p),'RECOMENDAÇÃO: '+rec.name,'TELEFONE: '+(document.getElementById('contactPhone').value.trim()||'A informar')];
+ const lines=['Olá, Fely e Amigos | Soluções Digitais.','Concluí o diagnóstico digital e gostaria de receber uma proposta.','', 'MERCADO: '+({ao:'Angola (Kz)',pt:'Portugal (EUR)',br:'Brasil (USD)',intl:'Internacional (USD)'}[market.value]),'NEGÓCIO: '+(answers.businessName||'Não indicado'),'NOME: '+(answers.personName||'Não indicado'),'ÁREA: '+(answers.business||''),'PRESENÇA ACTUAL: '+(answers.presence||''),'OBJECTIVO: '+(answers.goal||''),'SOLUÇÃO: '+(answers.solution||''),'FUNCIONALIDADE: '+(answers.function||''),'MERCADO DE CLIENTES: '+(answers.reach||''),'PRAZO: '+(answers.timing||''),'PACOTE SELECCIONADO: '+p.name+' — '+price(p),'RECOMENDAÇÃO: '+rec.name,'TELEFONE: '+(document.getElementById('contactPhone').value.trim()||'A informar')];
  return lines.join('\n');
 }
 document.getElementById('sendWhatsApp').addEventListener('click',()=>{const url='https://wa.me/'+WA+'?text='+encodeURIComponent(makeMessage());window.open(url,'_blank','noopener,noreferrer')});
