@@ -616,7 +616,7 @@ document.addEventListener('DOMContentLoaded',function(){
   const title=card.querySelector('h3');
   const priceNode=card.querySelector('.currency-price');
   if(!title||!priceNode)return;
-  const service=title.textContent.trim();
+  const service=(card.querySelector('.plan')&&card.querySelector('.plan').textContent.trim())||title.textContent.trim();
   const price=priceFor(card);
   let actions=card.querySelector('.product-actions');
   if(!actions){
