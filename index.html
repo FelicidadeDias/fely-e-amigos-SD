@@ -588,4 +588,58 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  language?.addEventListener('change',()=>setLanguage(language.value));setLanguage('pt');
 });
-</script></body></html>
+</script>
+<style>
+.product-actions{display:flex;gap:9px;align-items:stretch;margin-top:16px;flex-wrap:wrap}
+.product-actions a{flex:1 1 125px;text-align:center;justify-content:center;margin:0!important;min-height:43px;padding:11px 13px;border-radius:7px;font-size:12px;font-weight:800}
+.product-actions .product-info{background:transparent;border:1px solid rgba(103,199,255,.55);color:#9bdcff}
+.product-actions .product-buy{background:linear-gradient(135deg,#258BFF,#35F2A0);color:#07111f;border:1px solid transparent}
+.offer-card .product-actions,.price-card .product-actions{margin-top:auto;padding-top:18px}
+@media(max-width:560px){.product-actions{gap:8px}.product-actions a{flex-basis:calc(50% - 5px);font-size:11px;padding:10px 8px}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ const currency=document.getElementById('currencySelectTop');
+ const checkoutLinks=Array.from(document.querySelectorAll('a[href*="/checkout?service="]'));
+ function priceFor(card, fallback){
+   const node=card.querySelector('.currency-price');
+   const code=(currency&&currency.value||'AOA').toLowerCase();
+   return node&&node.dataset[code] ? node.dataset[code] : (node?node.textContent.trim():fallback);
+ }
+ function updateButtons(){
+   checkoutLinks.forEach(function(link){
+     if(!link.isConnected)return;
+     const card=link.closest('.offer-card,.price-card,.individual-card');
+     if(!card)return;
+     const url=new URL(link.href);
+     const service=url.searchParams.get('service')||card.querySelector('h3')?.textContent.trim()||'Serviço digital';
+     const price=priceFor(card,url.searchParams.get('price')||'A confirmar');
+     url.searchParams.set('service',service);
+     url.searchParams.set('price',price);
+     link.href=url.toString();
+     link.textContent='Comprar ↗';
+     link.classList.add('product-buy');
+     let actions=card.querySelector('.product-actions');
+     if(!actions){
+       actions=document.createElement('div');
+       actions.className='product-actions';
+       link.parentNode.insertBefore(actions,link);
+       actions.appendChild(link);
+     }else if(link.parentNode!==actions){actions.appendChild(link);}
+     let info=actions.querySelector('.product-info');
+     if(!info){
+       info=document.createElement('a');
+       info.className='product-info';
+       info.target='_blank';info.rel='noopener';
+       actions.insertBefore(info,link);
+     }
+     const message='Olá, Fely e Amigos! Gostaria de obter mais informações sobre: '+service+'. Preço apresentado: '+price+'. Podem explicar-me o que está incluído e o prazo de execução?';
+     info.href='https://wa.me/244948138785?text='+encodeURIComponent(message);
+     info.textContent='Mais informações';
+   });
+ }
+ updateButtons();
+ currency?.addEventListener('change',updateButtons);
+});
+</script>
+</body></html>
