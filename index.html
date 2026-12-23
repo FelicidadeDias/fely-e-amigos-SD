@@ -600,46 +600,51 @@ document.addEventListener('DOMContentLoaded',()=>{
 <script>
 document.addEventListener('DOMContentLoaded',function(){
  const currency=document.getElementById('currencySelectTop');
- const checkoutLinks=Array.from(document.querySelectorAll('a[href*="/checkout?service="]'));
- function priceFor(card, fallback){
-   const node=card.querySelector('.currency-price');
-   const code=(currency&&currency.value||'AOA').toLowerCase();
-   return node&&node.dataset[code] ? node.dataset[code] : (node?node.textContent.trim():fallback);
+ const localCheckout='https://project38991.websitepublisher.ai/checkout';
+ function currentCurrency(){return (currency&&currency.value||'AOA').toUpperCase();}
+ function priceFor(card){
+  const node=card.querySelector('.currency-price');
+  const code=currentCurrency().toLowerCase();
+  return node&&node.dataset[code]?node.dataset[code]:(node?node.textContent.trim():'Sob orçamento');
+ }
+ function checkoutUrl(service,price){
+  const code=currentCurrency();
+  const params='?service='+encodeURIComponent(service)+'&price='+encodeURIComponent(price)+'&currency='+encodeURIComponent(code);
+  return code==='AOA'?localCheckout+params:'checkout.html'+params;
+ }
+ function addActions(card){
+  const title=card.querySelector('h3');
+  const priceNode=card.querySelector('.currency-price');
+  if(!title||!priceNode)return;
+  const service=title.textContent.trim();
+  const price=priceFor(card);
+  let actions=card.querySelector('.product-actions');
+  if(!actions){
+   actions=document.createElement('div');
+   actions.className='product-actions';
+   const body=card.querySelector('.offer-body')||card;
+   body.appendChild(actions);
+  }
+  let buy=actions.querySelector('.product-buy');
+  if(!buy){
+   buy=card.querySelector('a[href*="/checkout?service="]');
+   if(buy){actions.appendChild(buy);}
+   else{buy=document.createElement('a');actions.appendChild(buy);}
+   buy.classList.add('product-buy');
+  }
+  buy.href=checkoutUrl(service,price);
+  buy.textContent='Comprar ↗';
+  let info=actions.querySelector('.product-info');
+  if(!info){info=document.createElement('a');info.className='product-info';info.target='_blank';info.rel='noopener';actions.insertBefore(info,buy);}
+  const message='Olá, Fely e Amigos! Gostaria de obter mais informações sobre: '+service+'. Preço apresentado: '+price+'. Podem explicar-me o que está incluído e o prazo de execução?';
+  info.href='https://wa.me/244948138785?text='+encodeURIComponent(message);
+  info.textContent='Mais informações';
  }
  function updateButtons(){
-   checkoutLinks.forEach(function(link){
-     if(!link.isConnected)return;
-     const card=link.closest('.offer-card,.price-card,.individual-card');
-     if(!card)return;
-     const url=new URL(link.href);
-     const service=url.searchParams.get('service')||card.querySelector('h3')?.textContent.trim()||'Serviço digital';
-     const price=priceFor(card,url.searchParams.get('price')||'A confirmar');
-     url.searchParams.set('service',service);
-     url.searchParams.set('price',price);
-     link.href=url.toString();
-     link.textContent='Comprar ↗';
-     link.classList.add('product-buy');
-     let actions=card.querySelector('.product-actions');
-     if(!actions){
-       actions=document.createElement('div');
-       actions.className='product-actions';
-       link.parentNode.insertBefore(actions,link);
-       actions.appendChild(link);
-     }else if(link.parentNode!==actions){actions.appendChild(link);}
-     let info=actions.querySelector('.product-info');
-     if(!info){
-       info=document.createElement('a');
-       info.className='product-info';
-       info.target='_blank';info.rel='noopener';
-       actions.insertBefore(info,link);
-     }
-     const message='Olá, Fely e Amigos! Gostaria de obter mais informações sobre: '+service+'. Preço apresentado: '+price+'. Podem explicar-me o que está incluído e o prazo de execução?';
-     info.href='https://wa.me/244948138785?text='+encodeURIComponent(message);
-     info.textContent='Mais informações';
-   });
+  document.querySelectorAll('.offer-card,.price-card,.individual-card').forEach(addActions);
  }
  updateButtons();
- currency?.addEventListener('change',updateButtons);
+ currency&&currency.addEventListener('change',updateButtons);
 });
 </script>
 </body></html>
