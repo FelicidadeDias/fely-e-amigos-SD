@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071523">
+<title>Checkout internacional | Fely e Amigos</title>
+<style>
+:root{color-scheme:light;--navy:#071523;--blue:#1769AA;--sky:#62B6FF;--ink:#17283a;--muted:#627487;--line:#dce5ee;--bg:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Arial,sans-serif}.top{background:var(--navy);color:#fff;padding:20px}.top div,main{width:min(900px,calc(100% - 32px));margin:auto}.brand{font-weight:800;letter-spacing:.3px}.brand span{color:var(--sky)}main{padding:38px 0 60px}.intro{margin-bottom:22px}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:8px 0 12px;color:var(--navy)}p{color:var(--muted)}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 10px 28px #0715230a}.summary-label{font-size:12px;color:var(--muted);margin:0 0 4px}.service{font-size:21px;font-weight:800;color:var(--navy);margin:0 0 14px}.amount{font-size:30px;font-weight:800;color:var(--blue);margin:0}.currency{font-size:12px;color:var(--muted)}label{display:block;font-size:13px;font-weight:700;margin:16px 0 6px}input{width:100%;padding:13px;border:1px solid #cbd7e2;border-radius:9px;font:inherit}.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:13px 16px;margin-top:15px;border-radius:10px;text-decoration:none;font-weight:800;text-align:center}.pay{background:var(--blue);color:#fff}.wa{background:#25d366;color:#062715}.note{font-size:12px;line-height:1.55;padding:13px;background:#f2f8ff;border-radius:10px;color:#53677a;margin-top:14px}.muted{font-size:12px}.divider{height:1px;background:var(--line);margin:18px 0}.status{font-size:13px;color:#33495c}.footer{text-align:center;font-size:11px;color:#8795a3;margin-top:24px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}main{padding-top:25px}.card{padding:20px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">FELY E AMIGOS <span>| SOLUÇÕES DIGITAIS</span></div></header>
+<main>
+<section class="intro"><div class="eyebrow">Checkout internacional</div><h1>Finalize a sua compra.</h1><p>O serviço e o preço foram recebidos da página de vendas. Confirme os dados abaixo, efectue o pagamento através da Airtm e regresse a esta página para enviar o comprovativo pelo WhatsApp.</p></section>
+<div class="layout">
+<section class="card">
+<div class="summary-label">Serviço seleccionado</div><div class="service" id="service">A carregar…</div>
+<div class="summary-label">Valor a pagar</div><p class="amount" id="amount">—</p><div class="currency" id="currency">—</div>
+<div class="note">Ao abrir a Airtm, confirme a moeda e introduza exactamente o valor indicado nesta página. A Airtm processa o pagamento na sua própria plataforma.</div>
+<a class="btn pay" href="https://airtm.me/felicidadedias" target="_blank" rel="noopener">Abrir checkout Airtm ↗</a>
+<div class="divider"></div>
+<p class="status"><strong>Depois de pagar:</strong> volte a esta página, preencha o seu nome e contacto e toque no botão abaixo. O WhatsApp abrirá com os dados da encomenda; anexe manualmente o comprovativo antes de enviar.</p>
+<label for="customer">Nome completo</label><input id="customer" autocomplete="name" placeholder="O seu nome">
+<label for="phone">WhatsApp / telefone</label><input id="phone" type="tel" autocomplete="tel" placeholder="+351, +55, +244…">
+<a class="btn wa" id="send-proof" href="https://wa.me/244948138785" target="_blank" rel="noopener">Já paguei — enviar comprovativo pelo WhatsApp</a>
+<p class="muted">A confirmação do pagamento depende da verificação do comprovativo. Não envie palavras-passe, PIN ou códigos de segurança.</p>
+</section>
+<aside class="card">
+<div class="eyebrow">Resumo da encomenda</div><h2 style="font-size:20px;color:#071523;margin:8px 0 12px">Fely e Amigos | Soluções Digitais</h2>
+<p>1. Escolha o serviço na página de vendas.<br>2. Confirme o valor e pague através da Airtm.<br>3. Regresse a esta página e envie o comprovativo pelo WhatsApp.<br>4. A nossa equipa confirma a recepção e dá seguimento à encomenda.</p>
+<div class="divider"></div><p class="muted">Se ainda não efectuou o pagamento, não utilize o botão de envio do comprovativo.</p>
+<a href="https://felicidadedias.github.io/fely-e-amigos-SD/" style="color:#1769AA;font-weight:700">Voltar à página de serviços ↗</a>
+</aside>
+</div>
+<div class="footer">© 2026 Fely e Amigos | Soluções Digitais · A sua ideia merece uma presença digital profissional.</div>
+</main>
+<script>
+(function(){
+ const p=new URLSearchParams(location.search);
+ const service=p.get('service')||'Serviço digital';
+ const price=p.get('price')||'A confirmar';
+ const currency=(p.get('currency')||'USD').toUpperCase();
+ document.getElementById('service').textContent=service;
+ document.getElementById('amount').textContent=price;
+ document.getElementById('currency').textContent=currency==='EUR'?'Euro (€)': 'Dólar americano (USD)';
+ function updateWhatsApp(){
+  const name=document.getElementById('customer').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  const message='Olá, Fely e Amigos! Já efectuei o pagamento da minha encomenda pela Airtm.\n\nServiço: '+service+'\nValor: '+price+'\nMoeda: '+currency+'\nNome: '+(name||'Por preencher')+'\nContacto: '+(phone||'Por preencher')+'\n\nSegue em anexo o comprovativo do pagamento.';
+  document.getElementById('send-proof').href='https://wa.me/244948138785?text='+encodeURIComponent(message);
+ }
+ document.getElementById('customer').addEventListener('input',updateWhatsApp);
+ document.getElementById('phone').addEventListener('input',updateWhatsApp);
+ updateWhatsApp();
+})();
+</script>
+</body>
+</html>
