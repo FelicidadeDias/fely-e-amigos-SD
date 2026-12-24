@@ -23,10 +23,22 @@
 <div class="field"><label for="phone">Número de WhatsApp <span class="required">*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+244 9XX XXX XXX"></div>
 <div class="field"><label for="city">Cidade / Município <span class="required">*</span></label><input id="city" name="city" required placeholder="Ex.: Luanda, Viana"></div>
 <div class="field"><label for="email">E-mail (opcional)</label><input id="email" name="email" type="email" autocomplete="email" placeholder="nome@email.com"></div>
-<div class="field"><label>Escolha o método de pagamento <span class="required">*</span></label>
+<div class="field"><label>Método de pagamento <span class="required">*</span></label>
+<div id="local-payment-options">
 <label class="payment-option"><input type="radio" name="payment_method" value="Multicaixa Express" required><span class="payment-title">Multicaixa Express</span><div class="payment-details"><span>Envie o pagamento para o número:</span><strong>948 138 785</strong><span>Beneficiário: <b>Francisco Felicidade Dias Manuel</b></span></div></label>
 <label class="payment-option"><input type="radio" name="payment_method" value="Pagamento por Referência" required><span class="payment-title">Pagamento por Referência</span><div class="payment-details"><span>Entidade:</span><strong>10116</strong><span>Referência:</span><strong>948138785</strong><span>Beneficiário: <b>Francisco Felicidade Dias Manuel</b></span></div></label>
-<p class="payment-help">Seleccione um método para consultar os respectivos dados. Depois de efectuar o pagamento, use o botão abaixo para enviar o comprovativo pelo WhatsApp.</p></div>
+<p class="payment-help">Seleccione um método para consultar os respectivos dados. Depois de efectuar o pagamento, use o botão abaixo para enviar o comprovativo pelo WhatsApp.</p>
+</div>
+<div id="foreign-payment" style="display:none">
+<div class="payment-option" style="cursor:default">
+<span class="payment-title">Pagamento internacional — Airtm</span>
+<p class="payment-help">Clique no botão para abrir a sua página de pagamento Airtm. Confirme e introduza o valor exacto apresentado no resumo desta encomenda, na moeda seleccionada.</p>
+<a class="btn" href="https://airtm.me/felicidadedias" target="_blank" rel="noopener">Pagar com Airtm ↗</a>
+</div>
+<label class="payment-option"><input type="checkbox" id="airtm-paid"><span class="payment-title">Já efectuei o pagamento pela Airtm</span></label>
+<p class="payment-help">Depois de pagar, regresse a esta página, marque a confirmação e envie o comprovativo pelo WhatsApp.</p>
+</div>
+</div>
 <div class="field"><label for="brief">Conte-nos um pouco sobre o que pretende <span class="required">*</span></label><textarea id="brief" name="brief" required placeholder="Descreva o seu negócio, o que pretende criar e qualquer detalhe importante."></textarea><p class="hint">Quanto mais detalhes partilhar, melhor poderemos compreender o projecto.</p></div>
 <button class="btn proof-btn" type="submit">Já paguei — enviar comprovativo pelo WhatsApp ↗</button>
 <p class="hint">O WhatsApp abrirá com a mensagem preparada. Anexe a imagem ou PDF do comprovativo na conversa e envie.</p>
@@ -62,12 +74,18 @@
  document.getElementById('service').textContent=service||'Serviço não indicado';
  document.getElementById('price').textContent=price||'A confirmar';
  document.getElementById('currency').textContent=labels[currency]||'';
+ const isForeign=currency==='USD'||currency==='EUR';
+ document.getElementById('local-payment-options').style.display=isForeign?'none':'block';
+ document.getElementById('foreign-payment').style.display=isForeign?'block':'none';
+ document.querySelectorAll('#local-payment-options input[name="payment_method"]').forEach(function(input){input.required=!isForeign;});
+ document.getElementById('airtm-paid').required=isForeign;
  document.getElementById('order-form').addEventListener('submit',function(event){
   event.preventDefault();
   const form=event.currentTarget;
+  if(isForeign&&!document.getElementById('airtm-paid').checked){alert('Efectue o pagamento pela Airtm, regresse a esta página e confirme antes de enviar o comprovativo.');return;}
   if(!form.reportValidity())return;
   const data=new FormData(form);
-  const method=data.get('payment_method');
+  const method=isForeign?'Airtm':data.get('payment_method');
   const message=[
    'COMPROVATIVO DE PAGAMENTO — FELY E AMIGOS | SOLUÇÕES DIGITAIS',
    '',
